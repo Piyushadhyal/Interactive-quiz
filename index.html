@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interactive Quiz</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1><i class="fas fa-brain"></i> Knowledge Challenge</h1>
+            <p class="subtitle">Test your knowledge with this interactive quiz!</p>
+        </header>
+
+        <div class="quiz-container">
+            <!-- Quiz Info Panel -->
+            <div class="quiz-info">
+                <div class="stats">
+                    <div class="stat">
+                        <span class="stat-label">Question</span>
+                        <span id="question-counter" class="stat-value">1/10</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-label">Score</span>
+                        <span id="score" class="stat-value">0</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-label">Time</span>
+                        <span id="timer" class="stat-value">00:00</span>
+                    </div>
+                </div>
+                <div class="progress-bar">
+                    <div id="progress" class="progress-fill"></div>
+                </div>
+            </div>
+
+            <!-- Question Container -->
+            <div class="question-container">
+                <h2 id="question">Loading question...</h2>
+                <div class="options-container" id="options-container">
+                    <!-- Options will be inserted here by JavaScript -->
+                </div>
+                
+                <!-- Feedback Message -->
+                <div id="feedback" class="feedback"></div>
+            </div>
+
+            <!-- Quiz Controls -->
+            <div class="controls">
+                <button id="prev-btn" class="btn btn-secondary">
+                    <i class="fas fa-arrow-left"></i> Previous
+                </button>
+                <button id="next-btn" class="btn btn-primary">
+                    Next <i class="fas fa-arrow-right"></i>
+                </button>
+                <button id="submit-btn" class="btn btn-success">
+                    Submit Quiz <i class="fas fa-paper-plane"></i>
+                </button>
+                <button id="restart-btn" class="btn btn-restart">
+                    <i class="fas fa-redo"></i> Restart
+                </button>
+            </div>
+
+            <!-- Results Screen (Hidden Initially) -->
+            <div id="results" class="results-container">
+                <h2><i class="fas fa-trophy"></i> Quiz Results</h2>
+                <div class="score-display">
+                    <div class="final-score">
+                        <span class="score-label">Your Score</span>
+                        <span id="final-score" class="score-value">0</span>
+                        <span id="score-percentage" class="score-percentage">0%</span>
+                    </div>
+                    <div class="score-message" id="score-message">Keep practicing!</div>
+                </div>
+                <div class="results-details">
+                    <p><i class="fas fa-check-circle correct-icon"></i> Correct: <span id="correct-count">0</span></p>
+                    <p><i class="fas fa-times-circle incorrect-icon"></i> Incorrect: <span id="incorrect-count">0</span></p>
+                    <p><i class="fas fa-clock time-icon"></i> Time Taken: <span id="time-taken">00:00</span></p>
+                </div>
+                <button id="review-btn" class="btn btn-review">
+                    <i class="fas fa-list-ol"></i> Review Answers
+                </button>
+            </div>
+        </div>
+
+        <footer>
+            <p>Created with <i class="fas fa-heart"></i> for learning purposes</p>
+            <p class="hint"><i class="fas fa-lightbulb"></i> Hint: You can navigate between questions and change answers before submitting.</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
